@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8">
+    <title>Duel Masters</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/icoApp.png">
+  </head>
+  <body class="login-page">
+    <!-- Meniu (ascuns la început) -->
+    <nav id="mainMenu" class="hidden">
+      <button onclick="showPage('home')">
+        <img src="images/icoApp.png" style="width:20px; height:20px;" /> Home </button>
+      <div class="menu-item">
+        <button>
+          <img src="images/cards_manager.webp" style="width:19px; height:22px;" /> Card Manager </button>
+        <div class="submenu">
+          <button onclick="showPage('collection')">
+            <img src="images/collection.webp" style="width:23px; height:22px;" />Colection </button>
+          <button onclick="showPage('booster-shop')">
+            <img src="images/buy_cards.webp" style="width:23px; height:22px;" />Buy Cards </button>
+          <button onclick="showPage('sell-shop')">
+            <img src="images/sell_cards.webp" style="width:23px; height:22px;" />Sell Cards </button>
+        </div>
+      </div>
+      <button onclick="showPage('deckbuilder')">
+        <img src="images/deck_manager.webp" alt="Deckbuilder" style="width:17px; height:23px;" class="menu-icon"> Deck Manager </button>
+      <button onclick="showPage('account')">
+        <img src="icons/user.png" alt="Cont" class="menu-icon"> Contul meu </button>
+    </nav>
+    <!-- Pagini (ascunse la început) -->
+    <div id="home" class="page hidden">
+      <h1>Bun venit pe Duel Masters!</h1>
+      <p>Alege o secțiune din meniu.</p>
+    </div>
+    <div id="collection" class="page hidden">
+      <h1>Card management</h1>
+      <div id="filter_menu" class="filters-row-hidden">
+        <!-- Civilization -->
+        <label>Civilization:</label>
+        <div class="custom-select">
+          <button class="selected-btn" data-select="civilization">All</button>
+          <ul class="options hidden" data-select="civilization">
+            <li data-value="All">All</li>
+            <li data-value="Darkness" style="color:purple;">
+              <img src="resources/darkness.png" alt="">Darkness
+            </li>
+            <li data-value="Fire" style="color:red;">
+              <img src="resources/fire.png" alt="">Fire
+            </li>
+            <li data-value="Light" style="color:gold;">
+              <img src="resources/light.png" alt="">Light
+            </li>
+            <li data-value="Nature" style="color:green;">
+              <img src="resources/nature.png" alt="">Nature
+            </li>
+            <li data-value="Water" style="color:blue;">
+              <img src="resources/water.png" alt="">Water
+            </li>
+          </ul>
+        </div>
+        <!-- Mana -->
+        <label>Mana:</label>
+        <div class="custom-select">
+          <button class="selected-btn" data-select="mana">All</button>
+          <ul class="options hidden" data-select="mana">
+            <li data-value="All">All</li>
+            <li data-value="1">1</li>
+            <li data-value="2">2</li>
+            <li data-value="3">3</li>
+            <li data-value="4">4</li>
+            <li data-value="5">5</li>
+            <li data-value="6">6</li>
+            <li data-value="7">7</li>
+            <li data-value="8">8</li>
+            <li data-value="9">9</li>
+            <li data-value="10">10</li>
+            <li data-value="11">11</li>
+            <li data-value="12">12</li>
+            <li data-value="13">13</li>
+          </ul>
+        </div>
+        <!-- Type -->
+        <label>Type:</label>
+        <div class="custom-select">
+          <button class="selected-btn" data-select="type">All</button>
+          <ul class="options hidden" data-select="type">
+            <li data-value="All">All</li>
+            <li data-value="Creature">
+              <img src="resources/Icon_Creature16.webp" alt="">Creature
+            </li>
+            <li data-value="Spell">
+              <img src="resources/Icon_Spell16.webp" alt="">Spell
+            </li>
+            <li data-value="Evolution Creature">
+              <img src="resources/Icon_Evo16.webp" alt="">Evolution
+            </li>
+          </ul>
+        </div>
+        <!-- Power -->
+        <label>Power:</label>
+        <div class="custom-select">
+          <button class="selected-btn" data-select="power">All</button>
+          <ul class="options hidden" data-select="power">
+            <li data-value="All">All</li>
+            <li data-value="0">0</li>
+            <li data-value="500">500</li>
+            <li data-value="1000">1000</li>
+            <li data-value="1500">1500</li>
+            <li data-value="2000">2000</li>
+            <li data-value="2500">2500</li>
+            <li data-value="3000">3000</li>
+            <li data-value="3500">3500</li>
+            <li data-value="4000">4000</li>
+            <li data-value="4500">4500</li>
+            <li data-value="5000">5000</li>
+            <li data-value="5500">5500</li>
+            <li data-value="6000">6000</li>
+            <li data-value="6500">6500</li>
+            <li data-value="7000">7000</li>
+            <li data-value="7500">7500</li>
+            <li data-value="8000">8000</li>
+            <li data-value="8500">8500</li>
+            <li data-value="9000">9000</li>
+            <li data-value="9500">9500</li>
+            <li data-value="10000">10000</li>
+            <li data-value="10500">10500</li>
+            <li data-value="11000">11000</li>
+            <li data-value="11500">11500</li>
+            <li data-value="12000">12000</li>
+            <li data-value="12500">12500</li>
+            <li data-value="13000">13000</li>
+            <li data-value="13500">13500</li>
+            <li data-value="14000">14000</li>
+            <li data-value="14500">14500</li>
+            <li data-value="15000">15000</li>
+          </ul>
+        </div>
+        <!-- Rarity (cu imagini) -->
+        <label>Rarity:</label>
+        <div class="custom-select">
+          <button class="selected-btn" data-select="rarity">All</button>
+          <ul class="options hidden" data-select="rarity">
+            <li data-value="All">All</li>
+            <li data-value="[Common]">
+              <img src="resources/rarity-c.png" alt=""> Common
+            </li>
+            <li data-value="[Uncommon]">
+              <img src="resources/rarity-u.png" alt=""> Uncommon
+            </li>
+            <li data-value="[Rare]">
+              <img src="resources/rarity-r.png" alt=""> Rare
+            </li>
+            <li data-value="[Very Rare]">
+              <img src="resources/rarity-vr.png" alt=""> Very Rare
+            </li>
+            <li data-value="[Super Rare]">
+              <img src="resources/rarity-sr.png" alt=""> Super Rare
+            </li>
+          </ul>
+        </div>
+        <!-- Set (cu imagini) -->
+        <label>Set:</label>
+        <div class="custom-select">
+          <button class="selected-btn" data-select="set">All</button>
+          <ul class="options hidden" data-select="set">
+            <li data-value="All">All</li>
+            <li data-value="[DM-01]">
+              <img src="resources/dm-01.png" alt=""> DM-01
+            </li>
+            <li data-value="[DM-02]">
+              <img src="resources/dm-02.png" alt=""> DM-02
+            </li>
+            <li data-value="[DM-03]">
+              <img src="resources/dm-03.png" alt=""> DM-03
+            </li>
+            <li data-value="[DM-04]">
+              <img src="resources/dm-04.png" alt=""> DM-04
+            </li>
+            <li data-value="[DM-05]">
+              <img src="resources/dm-05.png" alt=""> DM-05
+            </li>
+            <li data-value="[DM-06]">
+              <img src="resources/dm-06.png" alt=""> DM-06
+            </li>
+            <li data-value="[DM-07]">
+              <img src="resources/dm-07.png" alt=""> DM-07
+            </li>
+            <li data-value="[DM-08]">
+              <img src="resources/dm-08.png" alt=""> DM-08
+            </li>
+          </ul>
+        </div>
+        <div class="filter-group">
+          <label>Sort by:</label>
+          <div class="custom-select">
+            <button class="selected-btn" data-select="sort">None</button>
+            <ul class="options hidden" data-select="sort">
+              <li data-value="none">None</li>
+              <li data-value="cost">Mana</li>
+              <li data-value="power">Power</li>
+            </ul>
+          </div>
+          <div id="sleeve-toggle-container">
+            <label>
+              <input type="checkbox" id="sleeveToggle" checked> Arată sleeve </label>
+          </div>
+        </div>
+      </div>
+      <div id="card-list" class="cards-hidden"></div>
+    </div>
+    <div id="booster-shop" class="page hidden">
+      <h1>Shop</h1>
+      <div id="booster-grid" class="booster-grid">
+        <!-- Elemente vor fi adăugate dinamic -->
+      </div>
+    </div>
+    <div id="sell-shop" class="page hidden">
+      <h1>Sell cards</h1>
+      <div id="sell-section">
+        <h2>Vinde cărți</h2>
+        <table id="sell-table">
+          <thead>
+            <tr>
+              <th>Poza</th>
+              <th>Nume</th>
+              <th>Copies</th>
+              <th>+ / -</th>
+              <th>Valoare (1 gold per carte)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- rândurile vor fi generate din JS -->
+          </tbody>
+        </table>
+        <p>Total gold dacă vinzi: <span id="total-gold">0</span>
+        </p>
+        <button id="confirm-sell">Vinde cărțile selectate</button>
+      </div>
+    </div>
+    <div id="deckbuilder" class="page hidden">
+      <h1>Deckbuilder</h1>
+      <p>Aici vei putea să îți construiești pachetele de joc.</p>
+	  
+
+  <!-- Buton de creare pachet nou -->
+  <button id="create-deck-btn">Creează pachet nou</button>
+
+  <br><br>
+
+  <!-- Tabel cu lista de pachete -->
+  <table id="decks-table" border="1">
+    <thead>
+      <tr>
+        <th>Nume Pachet</th>
+        <th>Creat la</th>
+        <th>Ultima modificare</th>
+        <th>Acțiuni</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- aici se vor popula rândurile din JS -->
+    </tbody>
+  </table>
+
+
+<!-- Modalul pentru creare pachet -->
+<div id="deck-modal" class="modal-create-deck hidden">
+  <div class="modal-create-deck-content">
+    <h2>Creează pachet</h2>
+
+    <!-- Nume pachet -->
+    <h2 id="deckDialogTitle">Deck</h2>
+    <input type="text" id="deck-name" />
+
+    <br><br>
+
+    <!-- Tabel cu colecția -->
+    <table id="deck-collection" border="1">
+      <thead>
+        <tr>
+          <th>Carte</th>
+          <th>În colecție</th>
+          <th>În pachet</th>
+          <th>Acțiuni</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- populat din JS -->
+      </tbody>
+    </table>
+
+    <!-- Butoane -->
+    <div class="modal-create-deck-actions">
+      <button id="save-deck">Save Deck</button>
+      <button id="cancel-deck">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+	  
+    </div>
+<div id="account" class="page hidden">
+  <h1>Contul meu</h1>
+  <table id="account-table" border="1">
+    <tr><th>Username</th><td id="acc-username"></td></tr>
+    <tr><th>Data înregistrării</th><td id="acc-registered"></td></tr>
+    <tr><th>Balanță Gold</th><td id="acc-gold"></td></tr>
+    <tr><th>Total cărți</th><td id="acc-total"></td></tr>
+    <tr><th>Cărți unice</th><td id="acc-unique"></td></tr>
+  </table>
+  <br>
+  <button id="logoutBtn" style="display:none;">Logout</button>
+  <button id="deleteAccountBtn" style="display:none; background:red; color:white;">Delete Account</button>
+  <!-- Modal confirmare -->
+<div id="deleteModal" class="modal_delete hidden">
+  <div class="modal_delete-content">
+    <h2>Ștergere cont</h2>
+    <p>Ești sigur că vrei să ștergi contul? Această acțiune este ireversibilă!</p>
+    <button id="confirmDelete">OK</button>
+    <button id="cancelDelete">Cancel</button>
+  </div>
+</div>
+
+</div>
+
+    <!-- Login / Register (vizibil la început) -->
+    <div id="auth" class="auth-box">
+      <input id="username" placeholder="Username">
+      <input id="password" placeholder="Password" type="password">
+      <button id="loginBtn">Login</button>
+      <button id="registerBtn">Register</button>
+    </div>
+	<div id="boosterModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeBoosterModal()">&times;</span>
+      <h2>Cărțile primite</h2>
+      <div id="boosterCards" class="cards-grid"></div>
+    </div>
+  </div>
+  
+  <div id="civ-dialog" class="modal hidden">
+  <div class="modal-content">
+    <h3>Alege civilizația de start</h3>
+    <label><input type="radio" name="civilization" value="1" checked> Light</label><br>
+    <label><input type="radio" name="civilization" value="2"> Water</label><br>
+    <label><input type="radio" name="civilization" value="3"> Darkness</label><br>
+    <label><input type="radio" name="civilization" value="4"> Fire</label><br>
+    <label><input type="radio" name="civilization" value="5"> Nature</label><br>
+    <br>
+    <button id="civ-ok">OK</button>
+  </div>
+</div>
+    <script src="script.js"></script>
+  </body>
+  
+
+
+</html>
